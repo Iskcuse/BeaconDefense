@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_11_map.tres" id="1"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/waves/level_11_waves.tres" id="3"]
+
+[resource]
+script = ExtResource("2")
+id = &"level_11"
+display_name = "Пепельный берег"
+description = "Вулканический пепел покрыл острова. С неба падают стаи Скатов."
+difficulty = 2
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 272, 80, 272, 80, 80, 224, 80, 224, 272, 352, 272, 352, 80, 496, 80, 496, 256, 560, 256)]
+wave_set = ExtResource("3")
+starting_money = 700
+requires = &"level_10"
+theme = &"ash"

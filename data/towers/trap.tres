@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://bmexi7f3t2cti" path="res://assets/sprites/towers/trap.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cux0mp8ewd83t" path="res://assets/sprites/towers/icon_trap.png" id="2"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="3"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="4"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("3")
+damage = 15.0
+cooldown = 4.0
+attack_range = 10.0
+splash_radius = 14.0
+slow_factor = 1.0
+slow_duration = 0.6
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("3")
+cost = 80
+damage = 22.0
+cooldown = 3.5
+attack_range = 10.0
+splash_radius = 14.0
+slow_factor = 1.0
+slow_duration = 0.7
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("3")
+cost = 180
+damage = 35.0
+cooldown = 3.0
+attack_range = 11.0
+splash_radius = 16.0
+slow_factor = 1.0
+slow_duration = 0.8
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("3")
+cost = 350
+damage = 60.0
+cooldown = 2.5
+attack_range = 12.0
+splash_radius = 18.0
+slow_factor = 1.0
+slow_duration = 1.0
+
+[resource]
+script = ExtResource("4")
+id = &"trap"
+display_name = "Капкан"
+description = "Ставится прямо на дорогу. Захлопывается под врагами: урон по области и обездвиживание. Не больше 6."
+icon = ExtResource("2")
+attack_kind = 2
+max_count = 6
+footprint_radius = 6.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = null
+projectile_texture = null
+fire_sound = &"trap_snap"
+impact_shake = 0.06
+color = Color(0.8784, 0.6588, 0.3804, 1)
+scene = null

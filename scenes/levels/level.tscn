@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://hp4twjej1xev" path="res://scripts/level/level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/towers/tower.tscn" id="2"]
+[ext_resource type="Script" uid="uid://b4jrrku10vrxd" path="res://scripts/level/map_builder.gd" id="3"]
+[ext_resource type="Script" uid="uid://ba66exadbar7x" path="res://scripts/enemies/enemy_registry.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy.tscn" id="5"]
+[ext_resource type="Script" uid="uid://dq6q6c8fucv5s" path="res://scripts/level/placement_controller.gd" id="6"]
+[ext_resource type="Script" uid="uid://jffasc75rqh8" path="res://scripts/core/economy.gd" id="7"]
+[ext_resource type="Script" uid="uid://cu2qoycvto5nr" path="res://scripts/core/game_session.gd" id="8"]
+[ext_resource type="Script" uid="uid://dcy6dlfktytby" path="res://scripts/level/wave_manager.gd" id="9"]
+[ext_resource type="Script" uid="uid://v8k3gnxgqfq1" path="res://scripts/vfx/shake_camera.gd" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="11"]
+
+[node name="Level" type="Node2D" unique_id=1963609255]
+script = ExtResource("1")
+tower_scene = ExtResource("2")
+
+[node name="Ground" type="Node2D" parent="." unique_id=1906806076 node_paths=PackedStringArray("props_root", "overlay_root")]
+z_index = -10
+script = ExtResource("3")
+props_root = NodePath("../World/Props")
+overlay_root = NodePath("../Overlay")
+
+[node name="Paths" type="Node2D" parent="." unique_id=1717196835]
+
+[node name="World" type="Node2D" parent="." unique_id=1367648754]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="World" unique_id=501205413]
+y_sort_enabled = true
+
+[node name="Towers" type="Node2D" parent="World" unique_id=2040318441]
+y_sort_enabled = true
+
+[node name="Enemies" type="Node2D" parent="World" unique_id=275857627]
+y_sort_enabled = true
+script = ExtResource("4")
+default_enemy_scene = ExtResource("5")
+
+[node name="Effects" type="Node2D" parent="." unique_id=1123761774]
+z_index = 5
+
+[node name="Overlay" type="Node2D" parent="." unique_id=2059868143]
+z_index = 6
+
+[node name="Placement" type="Node2D" parent="." unique_id=1626831545]
+z_index = 10
+script = ExtResource("6")
+
+[node name="Economy" type="Node" parent="." unique_id=1804850788]
+script = ExtResource("7")
+
+[node name="GameSession" type="Node" parent="." unique_id=102312048]
+script = ExtResource("8")
+
+[node name="WaveManager" type="Node" parent="." unique_id=1637530699]
+script = ExtResource("9")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1970833481]
+position = Vector2(320, 180)
+script = ExtResource("10")
+
+[node name="HUD" parent="." unique_id=1653027295 instance=ExtResource("11")]

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_16_map.tres" id="1"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/waves/level_16_waves.tres" id="3"]
+
+[resource]
+script = ExtResource("2")
+id = &"level_16"
+display_name = "Ледяная петля"
+description = "Ивент! Одна дорога петляет и пересекает саму себя. Враги 14-й карты, усиленные морозом на 15%, и Зимний Колосс. Доступна всем и в сетевой игре."
+difficulty = 2
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 160, 304, 160, 304, 64, 160, 64, 160, 288, 480, 288, 480, 112, 560, 112)]
+wave_set = ExtResource("3")
+starting_money = 800
+theme = &"frost"

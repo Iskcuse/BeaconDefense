@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_08_map.tres" id="1"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/waves/level_08_waves.tres" id="3"]
+
+[resource]
+script = ExtResource("2")
+id = &"level_08"
+display_name = "Китовое кладбище"
+description = "Белые рёбра древних китов вдоль короткой дороги. Тяжёлые волны."
+difficulty = 2
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 80, 96, 80, 96, 272, 288, 272, 288, 48, 496, 48, 496, 256, 560, 256)]
+wave_set = ExtResource("3")
+starting_money = 760
+requires = &"level_07"
+theme = &"frost"

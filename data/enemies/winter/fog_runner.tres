@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c1q4xa3xxpjpl" path="res://assets/sprites/enemies/fog_runner.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+base_damage = 1
+id = &"fog_runner"
+display_name = "Бегун"
+description = "Быстрый и хрупкий. Проверяет, нет ли дыр в обороне."
+max_hp = 6.0
+speed = 44.0
+radius = 4.0
+texture = ExtResource("2")
+anim_fps = 10.0
+color = Color(0.8392, 0.7216, 0.9412, 1)
+scene = null

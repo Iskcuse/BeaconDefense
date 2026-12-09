@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://rx52aiijb4vl" path="res://assets/sprites/towers/brazier_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://db4elxpvqrmsa" path="res://assets/sprites/towers/brazier_head.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://gfqmmq66b7lp" path="res://assets/sprites/towers/icon_brazier.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="5"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 200
+cooldown = 0.6
+attack_range = 48.0
+splash_radius = 14.0
+burn_dps = 1.5
+burn_duration = 2.0
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 150
+damage = 1.5
+cooldown = 0.6
+attack_range = 50.0
+splash_radius = 15.0
+burn_dps = 2.2
+burn_duration = 2.0
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 300
+damage = 2.5
+cooldown = 0.55
+attack_range = 52.0
+splash_radius = 16.0
+burn_dps = 3.5
+burn_duration = 2.5
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 550
+damage = 4.0
+cooldown = 0.5
+attack_range = 56.0
+splash_radius = 18.0
+burn_dps = 5.5
+burn_duration = 3.0
+
+[resource]
+script = ExtResource("5")
+id = &"brazier"
+display_name = "Жаровня"
+description = "Короткий огнемёт: обдаёт пламенем пятачок дороги и поджигает всех, кто в нём. Огонь прожигает броню на три четверти. Не достаёт летающих."
+icon = ExtResource("3")
+unlock_cost = 25
+damage_type = 4
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = ExtResource("2")
+head_offset = Vector2(0, -13)
+projectile_texture = null
+fire_sound = &"flame_fire"
+color = Color(0.9098, 0.4549, 0.2314, 1)
+scene = null

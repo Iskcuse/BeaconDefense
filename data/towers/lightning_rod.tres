@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://dcq6rwbfqw41e" path="res://assets/sprites/towers/lightning_rod_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://btt3epdtk32eq" path="res://assets/sprites/towers/lightning_rod_head.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://no71dm11nfrp" path="res://assets/sprites/towers/icon_lightning_rod.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="5"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 325
+damage = 4.0
+cooldown = 1.6
+attack_range = 70.0
+bolts = 2
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 200
+damage = 6.5
+cooldown = 1.5
+attack_range = 72.0
+bolts = 2
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 375
+damage = 10.0
+cooldown = 1.4
+attack_range = 76.0
+bolts = 3
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 650
+damage = 16.0
+cooldown = 1.3
+attack_range = 80.0
+bolts = 4
+
+[resource]
+script = ExtResource("5")
+id = &"lightning_rod"
+display_name = "Громоотвод"
+description = "Молния бьёт цель и ещё нескольких самых крепких врагов рядом, пробивая половину брони. В грозу — в полтора раза сильнее и на одну цель больше."
+icon = ExtResource("3")
+unlock_cost = 80
+requires_level = &"level_11"
+damage_type = 5
+hits_air = true
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = ExtResource("2")
+head_offset = Vector2(0, -18)
+projectile_texture = null
+hit_sound = &"zap_bolt"
+impact_shake = 0.05
+color = Color(0.8392, 0.7216, 0.9412, 1)
+scene = null

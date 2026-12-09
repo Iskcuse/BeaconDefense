@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ctll5awkwp1nf" path="res://assets/sprites/enemies/fog_hopper.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_hopper"
+display_name = "Прыгун"
+description = "Лягушка Тумана: каждые 4 с прыгает вперёд по дороге на два тайла и перескакивает капканы. Остановленный Якорем или Капканом не прыгает."
+max_hp = 12.0
+speed = 22.0
+reward = 4
+base_damage = 2
+radius = 5.0
+texture = ExtResource("2")
+anim_fps = 8.0
+color = Color(0.4549, 0.3176, 0.6588, 1)
+scene = null
+ability = &"leap"

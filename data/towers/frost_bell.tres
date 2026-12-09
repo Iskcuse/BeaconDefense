@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://c0tof3khdp" path="res://assets/sprites/towers/frost_bell_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://ds5jm2cofhx60" path="res://assets/sprites/towers/icon_frost_bell.png" id="2"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="3"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="4"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("3")
+cost = 250
+cooldown = 1.5
+attack_range = 40.0
+slow_factor = 0.3
+slow_duration = 1.2
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("3")
+cost = 150
+damage = 2.0
+cooldown = 1.4
+attack_range = 44.0
+slow_factor = 0.35
+slow_duration = 1.4
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("3")
+cost = 300
+damage = 3.0
+cooldown = 1.2
+attack_range = 48.0
+slow_factor = 0.4
+slow_duration = 1.6
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("3")
+cost = 550
+damage = 5.0
+attack_range = 54.0
+slow_factor = 0.5
+slow_duration = 2.0
+
+[resource]
+script = ExtResource("4")
+id = &"frost_bell"
+display_name = "Ледяной колокол"
+description = "Волна холода вокруг себя: слабый урон и замедление всех наземных врагов рядом."
+icon = ExtResource("2")
+damage_type = 2
+attack_kind = 1
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = null
+projectile_texture = null
+fire_sound = &"bell_pulse"
+color = Color(0.6157, 0.8784, 0.8784, 1)
+scene = null

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fog_stonethrower.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_stonethrower"
+display_name = "Каменщик"
+description = "Раз в 10 секунд швыряет камень в ближайшую башню: та 1,5 с не стреляет. Бросая, сам останавливается на 1 с."
+max_hp = 80.0
+speed = 20.0
+reward = 10
+base_damage = 4
+radius = 5.0
+texture = ExtResource("2")
+death_sound = &"enemy_death"
+color = Color(0.4863, 0.5176, 0.6392, 1)
+ability = &"stone"

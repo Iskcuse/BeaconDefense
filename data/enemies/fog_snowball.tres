@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cwi1yc0ps3idg" path="res://assets/sprites/enemies/fog_snowball.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_snowball"
+display_name = "Снежный ком"
+description = "Катится и растёт: здоровье прибывает на 4% в секунду, до двойного. Медлить с ним нельзя."
+max_hp = 30.0
+speed = 20.0
+reward = 10
+base_damage = 4
+radius = 7.0
+texture = ExtResource("2")
+death_sound = &"brute_death"
+death_shake = 0.04
+color = Color(0.9098, 0.9216, 0.949, 1)
+scene = null
+ability = &"grow"

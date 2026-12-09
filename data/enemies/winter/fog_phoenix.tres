@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://unq7rmb47kgq" path="res://assets/sprites/enemies/fog_phoenix.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_phoenix"
+display_name = "Пепельный феникс"
+description = "Летает. Первый раз погибнув, вспыхивает и возрождается с половиной здоровья (горение сгорает вместе с ним)."
+max_hp = 18.0
+speed = 30.0
+armor = 0.115
+reward = 9
+base_damage = 3
+flying = true
+radius = 6.0
+texture = ExtResource("2")
+death_sound = &"manta_death"
+death_shake = 0.03
+color = Color(0.9098, 0.4549, 0.2314, 1)
+scene = null
+ability = &"rebirth"

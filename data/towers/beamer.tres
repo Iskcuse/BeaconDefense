@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/towers/beamer_full.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/towers/icon_beamer.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="5"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 600
+damage = 25.0
+cooldown = 1.0
+attack_range = 125.0
+splash_radius = 10.0
+beam_fire_time = 8.0
+beam_reload_time = 12.5
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 800
+damage = 40.0
+cooldown = 1.0
+attack_range = 125.0
+splash_radius = 15.0
+beam_fire_time = 8.0
+beam_reload_time = 12.5
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 1000
+damage = 60.0
+cooldown = 1.0
+attack_range = 130.0
+splash_radius = 20.0
+beam_fire_time = 10.0
+beam_reload_time = 15.0
+
+[resource]
+script = ExtResource("5")
+id = &"beamer"
+display_name = "Лучемёт"
+description = "Непрерывный луч света по земле и воздуху, игнорирует броню. Вокруг цели загорается лампа: урон по всем в круге и подсветка невидимок. Энергия заряда: 8 секунд, перезарядка: 12,5 сек. (на 3-м уровне — 10 и 15 сек.). Зажмите «Зарядку» (или C) — заряжается вдвое быстрее. Только один у каждого игрока."
+icon = ExtResource("3")
+unlock_cost = 120
+damage_type = 3
+attack_kind = 8
+hits_air = true
+max_count = 1
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2")]
+base_texture = ExtResource("1")
+head_offset = Vector2(0, -22)
+flip_facing = true
+muzzle_offset = Vector2(6, -25)
+fire_sound = &"lighthouse_beam"
+color = Color(0.9647, 0.8275, 0.549, 1)

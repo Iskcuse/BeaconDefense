@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fog_armadillo.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fog_armadillo_roll.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_armadillo"
+display_name = "Броненосец"
+description = "Панцирь 80% брони. Пока у него больше 25 HP из 30, катится клубком вдвое быстрее, потом идёт пешком. Свет (Прожектор, Лучемёт) бьёт его без учёта брони."
+max_hp = 30.0
+speed = 15.0
+armor = 0.8
+reward = 20
+base_damage = 4
+radius = 6.0
+texture = ExtResource("2")
+alt_texture = ExtResource("3")
+death_sound = &"brute_death"
+color = Color(0.7255, 0.4784, 0.2706, 1)
+ability = &"roll"

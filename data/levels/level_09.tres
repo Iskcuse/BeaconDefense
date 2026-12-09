@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_09_map.tres" id="1"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/waves/level_09_waves.tres" id="3"]
+
+[resource]
+script = ExtResource("2")
+id = &"level_09"
+display_name = "Северное сияние"
+description = "Сияние не светит башням: Призраки видны только у маяка и фонарей."
+difficulty = 2
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 256, 80, 256, 80, 64, 224, 64, 224, 256, 352, 256, 352, 96, 496, 96, 496, 240, 560, 240)]
+wave_set = ExtResource("3")
+starting_money = 700
+requires = &"level_08"
+theme = &"frost"

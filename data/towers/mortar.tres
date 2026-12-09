@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://bldpb1u1sp4xe" path="res://assets/sprites/towers/mortar_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://duu6vqc5hcfa5" path="res://assets/sprites/towers/mortar_head.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dp2kfw87cn5qk" path="res://assets/sprites/towers/icon_mortar.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://pjissrj00caa" path="res://assets/sprites/fx/shell.png" id="5"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="6"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 325
+damage = 8.0
+cooldown = 2.4
+attack_range = 93.0
+splash_radius = 20.0
+projectile_speed = 175.0
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 225
+damage = 12.0
+cooldown = 2.2
+attack_range = 97.0
+splash_radius = 22.0
+projectile_speed = 180.0
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 500
+damage = 20.0
+cooldown = 2.0
+attack_range = 100.0
+splash_radius = 25.0
+projectile_speed = 187.0
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 900
+damage = 34.0
+cooldown = 1.8
+attack_range = 107.0
+splash_radius = 30.0
+projectile_speed = 200.0
+
+[resource]
+script = ExtResource("6")
+id = &"mortar"
+display_name = "Мортира"
+description = "Навесной выстрел, урон по области. Против толпы и брони. Не достаёт летающих."
+icon = ExtResource("3")
+damage_type = 1
+projectile_style = 1
+footprint_radius = 9.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = ExtResource("2")
+head_offset = Vector2(0, -13)
+projectile_texture = ExtResource("5")
+fire_sound = &"mortar_fire"
+hit_sound = &"explosion"
+impact_shake = 0.12
+color = Color(0.9098, 0.4549, 0.2314, 1)
+scene = null

@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/towers/lipun_full.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/towers/icon_lipun.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/slime.png" id="5"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="6"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 150
+damage = 5.0
+cooldown = 1.0
+attack_range = 70.0
+projectile_speed = 220.0
+slow_factor = 0.1
+slow_duration = 1.5
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 200
+damage = 8.0
+cooldown = 0.8
+attack_range = 75.0
+projectile_speed = 230.0
+slow_factor = 0.1
+slow_duration = 1.5
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 400
+damage = 14.0
+cooldown = 0.7
+attack_range = 80.0
+projectile_speed = 240.0
+slow_factor = 0.2
+slow_duration = 1.5
+slow_radius = 10.0
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 800
+damage = 27.0
+cooldown = 0.6
+attack_range = 90.0
+projectile_speed = 260.0
+slow_factor = 0.25
+slow_duration = 1.5
+slow_radius = 15.0
+
+[resource]
+script = ExtResource("6")
+id = &"lipun"
+display_name = "Липун"
+description = "Плюётся липкой слизью: каждое попадание замедляет цель. С 3-го уровня бьёт и летающих, а слизь растекается и замедляет врагов рядом (урон по соседям не идёт)."
+icon = ExtResource("3")
+unlock_cost = 80
+air_from_level = 2
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_offset = Vector2(0, -22)
+flip_facing = true
+slow_tint = Color(0.56, 0.86, 0.36, 1)
+muzzle_offset = Vector2(8, -24)
+projectile_texture = ExtResource("5")
+fire_sound = &"water_jet"
+hit_sound = &"bubble_pop"
+color = Color(0.5608, 0.7922, 0.3608, 1)

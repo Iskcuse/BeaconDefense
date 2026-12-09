@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://dsivm4lkfvpj8" path="res://assets/sprites/towers/rocket_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bt6eeuom8m8l6" path="res://assets/sprites/towers/rocket_head.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dfrd56g180pfg" path="res://assets/sprites/towers/icon_rocket.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://c6ogmo6gmieli" path="res://assets/sprites/fx/rocket.png" id="5"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="6"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 300
+damage = 8.0
+cooldown = 1.2
+attack_range = 96.0
+splash_radius = 12.0
+projectile_speed = 220.0
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 200
+damage = 12.0
+cooldown = 1.1
+attack_range = 100.0
+splash_radius = 14.0
+projectile_speed = 230.0
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 400
+damage = 20.0
+attack_range = 106.0
+splash_radius = 16.0
+projectile_speed = 240.0
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 750
+damage = 34.0
+cooldown = 0.9
+attack_range = 112.0
+splash_radius = 20.0
+projectile_speed = 260.0
+
+[resource]
+script = ExtResource("6")
+id = &"rocket"
+display_name = "Ракетница"
+description = "Зенитная: ракеты с наведением бьют только летающих, зато очень сильно."
+icon = ExtResource("3")
+damage_type = 1
+hits_ground = false
+hits_air = true
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = ExtResource("2")
+projectile_texture = ExtResource("5")
+fire_sound = &"rocket_fire"
+hit_sound = &"rocket_hit"
+impact_shake = 0.04
+color = Color(0.9098, 0.4549, 0.2314, 1)
+scene = null

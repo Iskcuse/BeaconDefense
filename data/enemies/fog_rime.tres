@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bhcm6f73pij0u" path="res://assets/sprites/enemies/fog_rime.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_rime"
+display_name = "Инеевик"
+description = "Ледяной дух в броне инея (20%). Раз в 5 с замораживает ближайшую башню на 2 с — убивайте его издалека."
+max_hp = 40.0
+speed = 18.0
+armor = 0.2
+reward = 10
+base_damage = 4
+radius = 7.0
+texture = ExtResource("2")
+anim_fps = 5.0
+death_shake = 0.04
+color = Color(0.6157, 0.8784, 0.8784, 1)
+scene = null
+ability = &"rime"

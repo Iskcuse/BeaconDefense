@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://dcpfxgo6uqwwt" path="res://assets/sprites/towers/chain_harpoon_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dqj0v2vcgqq3p" path="res://assets/sprites/towers/chain_harpoon_head.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://djivxk56t1x5m" path="res://assets/sprites/towers/icon_chain_harpoon.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="5"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 225
+damage = 3.5
+attack_range = 62.0
+chain_targets = 2
+chain_range = 30.0
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 150
+damage = 5.0
+cooldown = 0.95
+attack_range = 64.0
+chain_targets = 2
+chain_range = 32.0
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 325
+damage = 8.0
+cooldown = 0.85
+attack_range = 68.0
+chain_targets = 3
+chain_range = 36.0
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 600
+damage = 13.0
+cooldown = 0.75
+attack_range = 72.0
+chain_targets = 4
+chain_range = 40.0
+
+[resource]
+script = ExtResource("5")
+id = &"chain_harpoon"
+display_name = "Цепной гарпун"
+description = "Гарпун на цепи: после попадания перескакивает на соседних врагов, каждый прыжок слабее на четверть. Бьёт и наземных, и летающих."
+icon = ExtResource("3")
+unlock_cost = 25
+hits_air = true
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = ExtResource("2")
+projectile_texture = null
+fire_sound = &"chain_zap"
+hit_sound = &"hit"
+color = Color(0.702, 0.7255, 0.8118, 1)
+scene = null

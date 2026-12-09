@@ -1,0 +1,543 @@
+[gd_resource type="Resource" script_class="WaveSet" format=3]
+
+[ext_resource type="Script" uid="uid://8ip2bc42xejd" path="res://scripts/data/wave_set.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/fog_walker.tres" id="2"]
+[ext_resource type="Script" uid="uid://cyh8yy55mhjjm" path="res://scripts/data/spawn_group.gd" id="3"]
+[ext_resource type="Script" uid="uid://cg40ebng15cuo" path="res://scripts/data/wave_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/enemies/fog_runner.tres" id="5"]
+[ext_resource type="Resource" path="res://data/enemies/fog_wisp.tres" id="6"]
+[ext_resource type="Resource" path="res://data/enemies/fog_rime.tres" id="7"]
+[ext_resource type="Resource" path="res://data/enemies/fog_brute.tres" id="8"]
+[ext_resource type="Resource" path="res://data/enemies/fog_manta.tres" id="9"]
+[ext_resource type="Resource" path="res://data/enemies/fog_snowball.tres" id="10"]
+[ext_resource type="Resource" path="res://data/enemies/fog_shellback.tres" id="11"]
+[ext_resource type="Resource" path="res://data/enemies/fog_colossus.tres" id="12"]
+
+[sub_resource type="Resource" id="SpawnGroup_0"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 7
+interval = 1.4
+
+[sub_resource type="Resource" id="WaveData_0"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_0")]
+hp_multiplier = 0.88
+
+[sub_resource type="Resource" id="SpawnGroup_1"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 10
+interval = 1.1
+
+[sub_resource type="Resource" id="WaveData_1"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_1")]
+clear_bonus = 115
+hp_multiplier = 0.88
+
+[sub_resource type="Resource" id="SpawnGroup_2"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 8
+
+[sub_resource type="Resource" id="SpawnGroup_3"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+interval = 0.7
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnGroup_4"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+start_delay = 4.0
+
+[sub_resource type="Resource" id="WaveData_2"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_2"), SubResource("SpawnGroup_3"), SubResource("SpawnGroup_4")]
+clear_bonus = 130
+hp_multiplier = 0.88
+
+[sub_resource type="Resource" id="SpawnGroup_5"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 14
+interval = 0.8
+
+[sub_resource type="Resource" id="SpawnGroup_6"]
+script = ExtResource("3")
+enemy = ExtResource("7")
+count = 4
+interval = 1.2
+start_delay = 5.0
+
+[sub_resource type="Resource" id="WaveData_3"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_5"), SubResource("SpawnGroup_6")]
+clear_bonus = 145
+hp_multiplier = 0.88
+
+[sub_resource type="Resource" id="SpawnGroup_7"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 1
+interval = 5.0
+
+[sub_resource type="Resource" id="SpawnGroup_8"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 12
+interval = 0.8
+start_delay = 3.0
+
+[sub_resource type="Resource" id="WaveData_4"]
+script = ExtResource("4")
+weather = 2
+groups = [SubResource("SpawnGroup_7"), SubResource("SpawnGroup_8")]
+clear_bonus = 160
+hp_multiplier = 0.88
+
+[sub_resource type="Resource" id="SpawnGroup_9"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+interval = 1.5
+
+[sub_resource type="Resource" id="SpawnGroup_10"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 8
+start_delay = 2.0
+
+[sub_resource type="Resource" id="SpawnGroup_11"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+count = 6
+start_delay = 4.0
+
+[sub_resource type="Resource" id="WaveData_5"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_9"), SubResource("SpawnGroup_10"), SubResource("SpawnGroup_11")]
+clear_bonus = 175
+hp_multiplier = 0.88
+
+[sub_resource type="Resource" id="SpawnGroup_12"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 14
+interval = 0.5
+
+[sub_resource type="Resource" id="SpawnGroup_13"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 8
+interval = 0.8
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnGroup_14"]
+script = ExtResource("3")
+enemy = ExtResource("10")
+count = 4
+interval = 1.2
+start_delay = 5.0
+
+[sub_resource type="Resource" id="WaveData_6"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_12"), SubResource("SpawnGroup_13"), SubResource("SpawnGroup_14")]
+clear_bonus = 190
+hp_multiplier = 0.968
+
+[sub_resource type="Resource" id="SpawnGroup_15"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 3
+interval = 3.5
+
+[sub_resource type="Resource" id="SpawnGroup_16"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 12
+interval = 0.7
+start_delay = 2.0
+
+[sub_resource type="Resource" id="WaveData_7"]
+script = ExtResource("4")
+weather = 1
+groups = [SubResource("SpawnGroup_15"), SubResource("SpawnGroup_16")]
+clear_bonus = 205
+hp_multiplier = 1.012
+
+[sub_resource type="Resource" id="SpawnGroup_17"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 10
+
+[sub_resource type="Resource" id="SpawnGroup_18"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 8
+interval = 0.6
+start_delay = 4.0
+
+[sub_resource type="Resource" id="SpawnGroup_19"]
+script = ExtResource("3")
+enemy = ExtResource("11")
+count = 3
+interval = 1.5
+start_delay = 5.0
+
+[sub_resource type="Resource" id="SpawnGroup_20"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+count = 7
+start_delay = 4.0
+
+[sub_resource type="Resource" id="SpawnGroup_21"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 3
+interval = 2.4
+start_delay = 6.0
+
+[sub_resource type="Resource" id="WaveData_8"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_17"), SubResource("SpawnGroup_18"), SubResource("SpawnGroup_19"), SubResource("SpawnGroup_20"), SubResource("SpawnGroup_21")]
+clear_bonus = 220
+hp_multiplier = 1.056
+
+[sub_resource type="Resource" id="SpawnGroup_22"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+interval = 2.5
+
+[sub_resource type="Resource" id="SpawnGroup_23"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 17
+interval = 0.5
+start_delay = 3.0
+
+[sub_resource type="Resource" id="SpawnGroup_24"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+interval = 1.2
+start_delay = 8.0
+
+[sub_resource type="Resource" id="SpawnGroup_25"]
+script = ExtResource("3")
+enemy = ExtResource("7")
+interval = 1.2
+start_delay = 5.0
+
+[sub_resource type="Resource" id="WaveData_9"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_22"), SubResource("SpawnGroup_23"), SubResource("SpawnGroup_24"), SubResource("SpawnGroup_25")]
+clear_bonus = 235
+hp_multiplier = 1.144
+
+[sub_resource type="Resource" id="SpawnGroup_26"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 20
+interval = 0.4
+
+[sub_resource type="Resource" id="SpawnGroup_27"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 7
+start_delay = 5.0
+
+[sub_resource type="Resource" id="WaveData_10"]
+script = ExtResource("4")
+weather = 2
+groups = [SubResource("SpawnGroup_26"), SubResource("SpawnGroup_27")]
+clear_bonus = 250
+hp_multiplier = 1.232
+
+[sub_resource type="Resource" id="SpawnGroup_28"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+interval = 2.2
+
+[sub_resource type="Resource" id="SpawnGroup_29"]
+script = ExtResource("3")
+enemy = ExtResource("11")
+count = 2
+interval = 2.2
+start_delay = 1.0
+
+[sub_resource type="Resource" id="SpawnGroup_30"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 20
+interval = 0.5
+
+[sub_resource type="Resource" id="SpawnGroup_31"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+count = 8
+start_delay = 4.0
+
+[sub_resource type="Resource" id="WaveData_11"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_28"), SubResource("SpawnGroup_29"), SubResource("SpawnGroup_30"), SubResource("SpawnGroup_31")]
+clear_bonus = 265
+hp_multiplier = 1.32
+
+[sub_resource type="Resource" id="SpawnGroup_32"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 17
+interval = 0.7
+
+[sub_resource type="Resource" id="SpawnGroup_33"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 14
+interval = 0.6
+start_delay = 3.0
+
+[sub_resource type="Resource" id="SpawnGroup_34"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 4
+interval = 2.4
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnGroup_35"]
+script = ExtResource("3")
+enemy = ExtResource("10")
+count = 6
+interval = 1.2
+start_delay = 5.0
+
+[sub_resource type="Resource" id="WaveData_12"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_32"), SubResource("SpawnGroup_33"), SubResource("SpawnGroup_34"), SubResource("SpawnGroup_35")]
+clear_bonus = 280
+hp_multiplier = 1.408
+
+[sub_resource type="Resource" id="SpawnGroup_36"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 6
+interval = 1.8
+
+[sub_resource type="Resource" id="SpawnGroup_37"]
+script = ExtResource("3")
+enemy = ExtResource("11")
+count = 3
+interval = 1.8
+start_delay = 1.0
+
+[sub_resource type="Resource" id="SpawnGroup_38"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 17
+interval = 0.45
+start_delay = 4.0
+
+[sub_resource type="Resource" id="WaveData_13"]
+script = ExtResource("4")
+weather = 1
+groups = [SubResource("SpawnGroup_36"), SubResource("SpawnGroup_37"), SubResource("SpawnGroup_38")]
+clear_bonus = 295
+hp_multiplier = 1.584
+
+[sub_resource type="Resource" id="SpawnGroup_39"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 14
+interval = 0.6
+
+[sub_resource type="Resource" id="SpawnGroup_40"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 7
+interval = 2.0
+start_delay = 2.0
+
+[sub_resource type="Resource" id="SpawnGroup_41"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 20
+interval = 0.45
+start_delay = 4.0
+
+[sub_resource type="Resource" id="SpawnGroup_42"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+count = 9
+start_delay = 4.0
+
+[sub_resource type="Resource" id="WaveData_14"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_39"), SubResource("SpawnGroup_40"), SubResource("SpawnGroup_41"), SubResource("SpawnGroup_42")]
+clear_bonus = 310
+hp_multiplier = 1.76
+
+[sub_resource type="Resource" id="SpawnGroup_43"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 34
+interval = 0.3
+
+[sub_resource type="Resource" id="SpawnGroup_44"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 10
+interval = 0.8
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnGroup_45"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 4
+interval = 2.4
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnGroup_46"]
+script = ExtResource("3")
+enemy = ExtResource("7")
+count = 7
+interval = 1.2
+start_delay = 5.0
+
+[sub_resource type="Resource" id="WaveData_15"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_43"), SubResource("SpawnGroup_44"), SubResource("SpawnGroup_45"), SubResource("SpawnGroup_46")]
+clear_bonus = 325
+hp_multiplier = 1.936
+
+[sub_resource type="Resource" id="SpawnGroup_47"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 10
+interval = 1.4
+
+[sub_resource type="Resource" id="SpawnGroup_48"]
+script = ExtResource("3")
+enemy = ExtResource("11")
+count = 3
+interval = 1.4
+start_delay = 1.0
+
+[sub_resource type="Resource" id="SpawnGroup_49"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 14
+interval = 0.7
+start_delay = 3.0
+
+[sub_resource type="Resource" id="WaveData_16"]
+script = ExtResource("4")
+weather = 2
+groups = [SubResource("SpawnGroup_47"), SubResource("SpawnGroup_48"), SubResource("SpawnGroup_49")]
+clear_bonus = 340
+hp_multiplier = 2.112
+
+[sub_resource type="Resource" id="SpawnGroup_50"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 34
+interval = 0.3
+
+[sub_resource type="Resource" id="SpawnGroup_51"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 26
+interval = 0.35
+start_delay = 5.0
+
+[sub_resource type="Resource" id="SpawnGroup_52"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 17
+interval = 0.6
+start_delay = 8.0
+
+[sub_resource type="Resource" id="SpawnGroup_53"]
+script = ExtResource("3")
+enemy = ExtResource("6")
+count = 10
+start_delay = 4.0
+
+[sub_resource type="Resource" id="WaveData_17"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_50"), SubResource("SpawnGroup_51"), SubResource("SpawnGroup_52"), SubResource("SpawnGroup_53")]
+clear_bonus = 355
+hp_multiplier = 2.288
+
+[sub_resource type="Resource" id="SpawnGroup_54"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 12
+interval = 1.2
+
+[sub_resource type="Resource" id="SpawnGroup_55"]
+script = ExtResource("3")
+enemy = ExtResource("11")
+interval = 1.2
+start_delay = 1.0
+
+[sub_resource type="Resource" id="SpawnGroup_56"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 20
+interval = 0.55
+start_delay = 4.0
+
+[sub_resource type="Resource" id="SpawnGroup_57"]
+script = ExtResource("3")
+enemy = ExtResource("5")
+count = 26
+interval = 0.3
+start_delay = 8.0
+
+[sub_resource type="Resource" id="SpawnGroup_58"]
+script = ExtResource("3")
+enemy = ExtResource("10")
+count = 7
+interval = 1.2
+start_delay = 5.0
+
+[sub_resource type="Resource" id="WaveData_18"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_54"), SubResource("SpawnGroup_55"), SubResource("SpawnGroup_56"), SubResource("SpawnGroup_57"), SubResource("SpawnGroup_58")]
+clear_bonus = 370
+hp_multiplier = 2.464
+
+[sub_resource type="Resource" id="SpawnGroup_59"]
+script = ExtResource("3")
+enemy = ExtResource("12")
+count = 1
+
+[sub_resource type="Resource" id="SpawnGroup_60"]
+script = ExtResource("3")
+enemy = ExtResource("8")
+count = 10
+interval = 2.0
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnGroup_61"]
+script = ExtResource("3")
+enemy = ExtResource("9")
+count = 17
+interval = 0.8
+start_delay = 10.0
+
+[sub_resource type="Resource" id="SpawnGroup_62"]
+script = ExtResource("3")
+enemy = ExtResource("2")
+count = 26
+interval = 0.4
+start_delay = 4.0
+
+[sub_resource type="Resource" id="WaveData_19"]
+script = ExtResource("4")
+groups = [SubResource("SpawnGroup_59"), SubResource("SpawnGroup_60"), SubResource("SpawnGroup_61"), SubResource("SpawnGroup_62")]
+clear_bonus = 0
+hp_multiplier = 1.32
+
+[resource]
+script = ExtResource("1")
+waves = [SubResource("WaveData_0"), SubResource("WaveData_1"), SubResource("WaveData_2"), SubResource("WaveData_3"), SubResource("WaveData_4"), SubResource("WaveData_5"), SubResource("WaveData_6"), SubResource("WaveData_7"), SubResource("WaveData_8"), SubResource("WaveData_9"), SubResource("WaveData_10"), SubResource("WaveData_11"), SubResource("WaveData_12"), SubResource("WaveData_13"), SubResource("WaveData_14"), SubResource("WaveData_15"), SubResource("WaveData_16"), SubResource("WaveData_17"), SubResource("WaveData_18"), SubResource("WaveData_19")]

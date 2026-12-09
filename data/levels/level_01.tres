@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_01_map.tres" id="1"]
+[ext_resource type="Resource" path="res://data/towers/harpooner.tres" id="2"]
+[ext_resource type="Resource" path="res://data/towers/mortar.tres" id="3"]
+[ext_resource type="Resource" path="res://data/towers/frost_bell.tres" id="4"]
+[ext_resource type="Resource" path="res://data/towers/rocket.tres" id="5"]
+[ext_resource type="Resource" path="res://data/towers/trap.tres" id="6"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="7"]
+[ext_resource type="Resource" path="res://data/waves/level_01_waves.tres" id="8"]
+
+[resource]
+script = ExtResource("7")
+id = &"level_01"
+display_name = "Маячный остров"
+description = "Тихий рыбацкий остров. Одна извилистая дорога от тумана до маяка."
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 112, 144, 112, 144, 272, 304, 272, 304, 96, 464, 96, 464, 256, 544, 256)]
+wave_set = ExtResource("8")
+loadout = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")]
+starting_money = 320
+reward_tower = &"chain_harpoon"

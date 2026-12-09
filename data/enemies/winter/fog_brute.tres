@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dic5p52104vp1" path="res://assets/sprites/enemies/fog_brute.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_brute"
+display_name = "Глыба"
+description = "Медленный танк с бронёй 30%. Взрыв и молния пробивают половину брони, огонь — три четверти; холод и гарпуны бьют по броне полностью."
+max_hp = 64.0
+speed = 14.0
+armor = 0.345
+reward = 14
+base_damage = 7
+radius = 8.0
+texture = ExtResource("2")
+anim_fps = 4.0
+death_sound = &"brute_death"
+death_shake = 0.08
+color = Color(0.4549, 0.3176, 0.6588, 1)
+scene = null

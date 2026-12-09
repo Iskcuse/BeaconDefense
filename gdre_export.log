@@ -1,0 +1,33 @@
+GDRE Tools v2.7.4
+Windows 10.0.19045, GeForce GT 740, vulkan
+Opening file: C:/Users/User/Downloads/LastBeacon-0.68-windows/LastBeacon.exe
+Loaded 344 imported files
+Detected Engine Version: 4.7.2
+Detected Bytecode Revision: 4.5.0-stable (ebc36a7)
+Verified 693 files, no errors detected!
+Extracted 693 files, no errors detected!
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     61
+Scripts not decompiled:                 0
+Imported resources for export session:  344
+Successfully converted:                 344
+Lossy:                                  41
+Rewrote metadata:                       196
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.7.2 to edit the project.
+
+*******************************************************************************
+

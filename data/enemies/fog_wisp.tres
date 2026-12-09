@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://6m2dlye5iil7" path="res://assets/sprites/enemies/fog_wisp.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_wisp"
+display_name = "Призрак"
+description = "Скрытый дух Тумана: башни видят его только в свете маяка, фонарей и Прожектора."
+max_hp = 16.0
+speed = 28.0
+reward = 4
+base_damage = 2
+hidden = true
+radius = 5.0
+texture = ExtResource("2")
+anim_fps = 8.0
+color = Color(0.8392, 0.7216, 0.9412, 1)
+scene = null

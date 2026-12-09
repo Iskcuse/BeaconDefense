@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_04_map.tres" id="1"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/waves/level_04_waves.tres" id="3"]
+
+[resource]
+script = ExtResource("2")
+id = &"level_04"
+display_name = "Песчаная коса"
+description = "Короткая коса у рыбацких сетей: дорога петляет между дюнами."
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 96, 64, 96, 64, 272, 208, 272, 208, 80, 352, 80, 352, 256, 496, 256, 496, 80, 560, 80)]
+wave_set = ExtResource("3")
+starting_money = 420
+requires = &"level_01"
+reward_tower = &"searchlight"

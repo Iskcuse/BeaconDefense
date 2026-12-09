@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dcr4e80vi487p" path="res://assets/sprites/enemies/fog_bubbler.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_bubbler"
+display_name = "Пузырник"
+description = "Хрупкая медуза Тумана. Погибая, лопается и накрывает врагов рядом пузырями: каждый пузырь гасит один удар целиком (горение его не трогает). Боссов не прикрывает."
+max_hp = 14.0
+speed = 26.0
+reward = 4
+base_damage = 2
+radius = 5.0
+texture = ExtResource("2")
+death_sound = &"bubble_pop"
+color = Color(0.3098, 0.702, 0.7882, 1)
+scene = null
+ability = &"bubble"

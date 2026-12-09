@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b5go5becn8857" path="res://assets/sprites/enemies/fog_walker.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_walker"
+display_name = "Туманник"
+description = "Базовое существо из Тумана. Медленное и хрупкое."
+speed = 24.0
+reward = 3
+base_damage = 2
+radius = 5.0
+texture = ExtResource("2")
+color = Color(0.6549, 0.498, 0.8392, 1)
+scene = null

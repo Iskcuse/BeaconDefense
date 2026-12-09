@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fog_golem.png" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/fog_golem_mini.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_golem"
+display_name = "Каменный голем"
+description = "Медленный каменный великан: 100 HP, броня 50%. Разбившись, распадается на двух Мини-големов (50 HP, броня 25%)."
+max_hp = 100.0
+speed = 10.0
+armor = 0.5
+reward = 15
+base_damage = 8
+radius = 8.0
+texture = ExtResource("2")
+anim_fps = 4.0
+death_sound = &"brute_death"
+death_shake = 0.3
+color = Color(0.4863, 0.5176, 0.6392, 1)
+split_child = ExtResource("3")

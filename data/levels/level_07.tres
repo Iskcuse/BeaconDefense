@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_07_map.tres" id="1"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/waves/level_07_waves.tres" id="3"]
+
+[resource]
+script = ExtResource("2")
+id = &"level_07"
+display_name = "Торосы"
+description = "Ледяные торосы теснят дорогу. Глыбы идут плотнее."
+difficulty = 1
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 272, 80, 272, 80, 96, 224, 96, 224, 240, 352, 240, 352, 48, 496, 48, 496, 256, 560, 256)]
+wave_set = ExtResource("3")
+starting_money = 600
+requires = &"level_06"
+theme = &"frost"

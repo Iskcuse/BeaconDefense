@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://d0iedjtxgwqlp" path="res://assets/sprites/towers/harpooner_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://orq40oulyw8v" path="res://assets/sprites/towers/harpooner_head.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cyrdvo0m0r8gb" path="res://assets/sprites/towers/icon_harpooner.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://c1750iqmkl425" path="res://assets/sprites/fx/harpoon.png" id="5"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="6"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 150
+damage = 3.0
+cooldown = 0.8
+attack_range = 64.0
+projectile_speed = 300.0
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 120
+damage = 4.0
+cooldown = 0.7
+attack_range = 68.0
+projectile_speed = 317.0
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 280
+damage = 7.0
+cooldown = 0.6
+attack_range = 72.0
+projectile_speed = 333.0
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 550
+damage = 12.0
+cooldown = 0.5
+attack_range = 78.0
+projectile_speed = 367.0
+
+[resource]
+script = ExtResource("6")
+id = &"harpooner"
+display_name = "Гарпунщик"
+description = "Точный выстрел по одной цели. Бьёт и наземных, и летающих."
+icon = ExtResource("3")
+hits_air = true
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = ExtResource("2")
+projectile_texture = ExtResource("5")
+fire_sound = &"harpoon_fire"
+hit_sound = &"hit"
+color = Color(0.8784, 0.6588, 0.3804, 1)
+scene = null

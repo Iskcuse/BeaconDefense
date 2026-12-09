@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_12_map.tres" id="1"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/waves/level_12_waves.tres" id="3"]
+
+[resource]
+script = ExtResource("2")
+id = &"level_12"
+display_name = "Обсидиановая гряда"
+description = "Чёрные скалы и узкие проходы. Бегуны прорываются стаями."
+difficulty = 2
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 80, 80, 80, 80, 288, 224, 288, 224, 64, 352, 64, 352, 256, 496, 256, 496, 80, 560, 80)]
+wave_set = ExtResource("3")
+starting_money = 760
+requires = &"level_11"
+theme = &"ash"

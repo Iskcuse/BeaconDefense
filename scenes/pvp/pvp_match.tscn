@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d0o8fnraa8ly4" path="res://scripts/pvp/pvp_match.gd" id="1"]
+
+[node name="PvpMatch" type="Node" unique_id=334561495]
+script = ExtResource("1")

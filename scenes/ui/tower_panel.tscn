@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://o7y1n0rs3010" path="res://scripts/ui/tower_panel.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bwr6m6mo1xp3d" path="res://assets/ui/icon_upgrade.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b43o5ut8p0x8m" path="res://assets/ui/icon_target.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bsehduf5w4112" path="res://assets/ui/icon_sell.png" id="4"]
+
+[node name="TowerPanel" type="PanelContainer" unique_id=1423972906]
+custom_minimum_size = Vector2(172, 0)
+script = ExtResource("1")
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=1786364699]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="Column" unique_id=1992189720]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PortraitBox" type="PanelContainer" parent="Column/Header" unique_id=943161334]
+layout_mode = 2
+theme_type_variation = &"InsetPanel"
+
+[node name="Portrait" type="TextureRect" parent="Column/Header/PortraitBox" unique_id=1196538546]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Titles" type="VBoxContainer" parent="Column/Header" unique_id=1739241314]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 1
+
+[node name="NameLabel" type="Label" parent="Column/Header/Titles" unique_id=1135285520]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9647, 0.8275, 0.549, 1)
+text = "Башня"
+
+[node name="TypeLabel" type="Label" parent="Column/Header/Titles" unique_id=599783728]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.702, 0.7255, 0.8118, 1)
+text = "Наземная · ур. 1/4"
+
+[node name="LevelPips" type="HBoxContainer" parent="Column/Header/Titles" unique_id=169515970]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Stats" type="PanelContainer" parent="Column" unique_id=355852816]
+layout_mode = 2
+theme_type_variation = &"InsetPanel"
+
+[node name="StatRows" type="VBoxContainer" parent="Column/Stats" unique_id=621666440]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CostRow" type="HBoxContainer" parent="Column" unique_id=1504766667]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CostIcon" type="TextureRect" parent="Column/CostRow" unique_id=1859036369]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 3
+
+[node name="CostName" type="Label" parent="Column/CostRow" unique_id=917937981]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.702, 0.7255, 0.8118, 1)
+text = "Цена улучшения"
+
+[node name="CostValue" type="Label" parent="Column/CostRow" unique_id=1332568203]
+unique_name_in_owner = true
+layout_mode = 2
+text = "$0"
+
+[node name="UpgradeButton" type="Button" parent="Column" unique_id=443981217]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+tooltip_text = "Улучшить башню [E]"
+focus_mode = 0
+text = "Улучшить"
+icon = ExtResource("2")
+
+[node name="Actions" type="HBoxContainer" parent="Column" unique_id=212430617]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TargetingButton" type="Button" parent="Column/Actions" unique_id=1674957448]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Кого атаковать первым [T]"
+focus_mode = 0
+text = "Первый"
+icon = ExtResource("3")
+
+[node name="SellButton" type="Button" parent="Column/Actions" unique_id=1716476172]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Продать башню [X]"
+focus_mode = 0
+text = "+$0"
+icon = ExtResource("4")

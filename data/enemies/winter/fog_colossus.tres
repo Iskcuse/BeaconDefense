@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dng108wboqqrm" path="res://assets/sprites/enemies/fog_colossus.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_colossus"
+display_name = "Зимний Колосс"
+description = "Босс ледяной петли. 1000 HP, броня 40%, замедления действуют вполсилы."
+max_hp = 579.71
+speed = 9.0
+armor = 0.4025
+reward = 250
+base_damage = 115
+slow_resistance = 0.5
+is_boss = true
+radius = 12.0
+texture = ExtResource("2")
+anim_fps = 3.0
+death_sound = &"boss_death"
+death_shake = 0.9
+color = Color(0.2941, 0.2039, 0.4706, 1)
+scene = null

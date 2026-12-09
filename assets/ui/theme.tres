@@ -1,0 +1,107 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" uid="uid://1gde1mn5ea10" path="res://assets/ui/button_disabled.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://xj6jmau33jxf" path="res://assets/ui/button_hover.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://carw7s3hlsg56" path="res://assets/ui/button_pressed.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dwsusomulj3fu" path="res://assets/ui/button_normal.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://c5pe6djn1pfll" path="res://assets/ui/panel_inset.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dlyw7wk4nb5tq" path="res://assets/ui/panel.png" id="6"]
+[ext_resource type="FontFile" uid="uid://dndufllspcvjg" path="res://assets/ui/font/beacon.fnt" id="7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_disabled"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("1")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_hover"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("2")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pressed"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("3")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_normal"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("4")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_inset"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("5")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_panel"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 6.0
+texture = ExtResource("6")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[resource]
+default_font = ExtResource("7")
+default_font_size = 10
+Button/colors/font_color = Color(0.9098, 0.9216, 0.949, 1)
+Button/colors/font_disabled_color = Color(0.4863, 0.5176, 0.6392, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(0.0784, 0.0745, 0.1216, 1)
+Button/colors/font_pressed_color = Color(0.0784, 0.0745, 0.1216, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 4
+Button/styles/disabled = SubResource("StyleBox_disabled")
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/hover_pressed = SubResource("StyleBox_pressed")
+Button/styles/normal = SubResource("StyleBox_normal")
+Button/styles/pressed = SubResource("StyleBox_pressed")
+HintLabel/base_type = &"Label"
+HintLabel/styles/normal = SubResource("StyleBox_inset")
+InsetPanel/base_type = &"PanelContainer"
+InsetPanel/styles/panel = SubResource("StyleBox_inset")
+Label/colors/font_color = Color(0.9098, 0.9216, 0.949, 1)
+Label/colors/font_shadow_color = Color(0.0784, 0.0745, 0.1216, 1)
+Label/constants/line_spacing = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+PanelContainer/styles/panel = SubResource("StyleBox_panel")
+TooltipLabel/colors/font_color = Color(0.9098, 0.9216, 0.949, 1)
+TooltipPanel/styles/panel = SubResource("StyleBox_inset")

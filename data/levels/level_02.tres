@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/maps/level_02_map.tres" id="1"]
+[ext_resource type="Resource" path="res://data/towers/harpooner.tres" id="2"]
+[ext_resource type="Resource" path="res://data/towers/mortar.tres" id="3"]
+[ext_resource type="Resource" path="res://data/towers/frost_bell.tres" id="4"]
+[ext_resource type="Resource" path="res://data/towers/rocket.tres" id="5"]
+[ext_resource type="Resource" path="res://data/towers/trap.tres" id="6"]
+[ext_resource type="Script" uid="uid://cnjufjo8wcjok" path="res://scripts/data/level_data.gd" id="7"]
+[ext_resource type="Resource" path="res://data/waves/level_02_waves.tres" id="8"]
+
+[resource]
+script = ExtResource("7")
+id = &"level_02"
+display_name = "Туманные отмели"
+description = "Длинная петляющая дорога через отмели. Врагов больше, и они крепче."
+difficulty = 1
+layout = ExtResource("1")
+paths = [PackedVector2Array(-24, 64, 96, 64, 96, 272, 208, 272, 208, 96, 336, 96, 336, 272, 464, 272, 464, 96, 560, 96)]
+wave_set = ExtResource("8")
+loadout = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")]
+starting_money = 450
+requires = &"level_04"
+reward_tower = &"windmill"

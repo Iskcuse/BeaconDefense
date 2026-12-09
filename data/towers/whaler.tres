@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" uid="uid://c21hpj6bcervs" path="res://assets/sprites/towers/whaler_base.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://txa62c3wdi5k" path="res://assets/sprites/towers/whaler_head.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cvqv4pchllwbm" path="res://assets/sprites/towers/icon_whaler.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://c1750iqmkl425" path="res://assets/sprites/fx/harpoon.png" id="5"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="6"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 400
+damage = 40.0
+cooldown = 4.0
+projectile_speed = 260.0
+boss_mult = 2.0
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 250
+damage = 60.0
+cooldown = 3.8
+attack_range = 156.0
+projectile_speed = 270.0
+boss_mult = 2.0
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 450
+damage = 95.0
+cooldown = 3.5
+attack_range = 164.0
+projectile_speed = 285.0
+boss_mult = 2.25
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 800
+damage = 150.0
+cooldown = 3.2
+attack_range = 176.0
+projectile_speed = 300.0
+boss_mult = 2.5
+
+[resource]
+script = ExtResource("6")
+id = &"whaler"
+display_name = "Китобойная пушка"
+description = "Бьёт через полкарты, редко и тяжело, всегда по самому крепкому врагу. По боссам — вдвое сильнее. Только по земле."
+icon = ExtResource("3")
+unlock_cost = 80
+requires_level = &"level_07"
+default_targeting = 2
+footprint_radius = 9.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_texture = ExtResource("2")
+projectile_texture = ExtResource("5")
+fire_sound = &"whaler_fire"
+hit_sound = &"whaler_hit"
+impact_shake = 0.25
+color = Color(0.702, 0.7255, 0.8118, 1)
+scene = null

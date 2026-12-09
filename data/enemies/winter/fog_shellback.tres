@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://m5m0bcilkfpi" path="res://assets/sprites/enemies/fog_shellback.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_shellback"
+display_name = "Ракушник"
+description = "Краб Тумана в каменной раковине (броня 70%). Раковину колют взрыв (Мортира) и огонь (Жаровня); расколотый беззащитен, но бежит быстрее."
+max_hp = 30.0
+speed = 18.0
+armor = 0.805
+reward = 12
+base_damage = 6
+shell = true
+cracked_speed = 26.0
+radius = 6.0
+texture = ExtResource("2")
+death_sound = &"brute_death"
+death_shake = 0.05
+color = Color(0.5725, 0.5961, 0.6902, 1)
+scene = null

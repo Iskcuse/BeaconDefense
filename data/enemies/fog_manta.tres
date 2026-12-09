@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://clspgtv3yur7g" path="res://assets/sprites/enemies/fog_manta.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_manta"
+display_name = "Скат"
+description = "Летающий, плотная шкура (броня 30%). Его бьют гарпунщики, ракетницы, Цепной гарпун, Прожектор, Гнездо и Громоотвод; Сеть рыбака роняет его под наземные башни."
+max_hp = 22.0
+speed = 30.0
+armor = 0.3
+reward = 6
+base_damage = 4
+flying = true
+radius = 6.0
+texture = ExtResource("2")
+anim_fps = 8.0
+death_sound = &"manta_death"
+color = Color(0.6549, 0.498, 0.8392, 1)
+scene = null
