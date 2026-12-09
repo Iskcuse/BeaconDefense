@@ -15,4 +15,5 @@ paths = [PackedVector2Array(-24, 96, 144, 96, 144, 176, 272, 176, 272, 80, 432, 
 wave_set = ExtResource("3")
 starting_money = 900
 requires = &"level_15"
+pearl_reward = 80
 theme = &"stone"

@@ -26,6 +26,9 @@ const DIFFICULTY_NAMES: Array[String] = ["Лёгкая", "Средняя", "Сл
 
 @export var reward_tower: StringName
 
+## Сколько жемчуга всего за 3 звезды (0 — обычная награда по сложности). Делится по звёздам: 1/3, 2/3, всё.
+@export var pearl_reward: int = 0
+
 
 func difficulty_name() -> String:
 	return DIFFICULTY_NAMES[clampi(difficulty, 0, DIFFICULTY_NAMES.size() - 1)]

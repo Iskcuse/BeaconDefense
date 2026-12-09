@@ -1066,12 +1066,27 @@ func _send_charge(tower: Tower, on: bool) -> void :
 		cmd_charge(local_peer, tower, on)
 
 
+func _own_beam_tower() -> Tower:
+	for child in towers_root.get_children():
+		var t: = child as Tower
+		if t != null and t.data.is_beam() and not t.is_queued_for_deletion() and can_control(local_peer, t):
+			return t
+	return null
+
+
 func _update_charge_input() -> void :
-	var tower: Tower = selected_tower if is_instance_valid(selected_tower) else null
-	var own_beam: bool = tower != null and tower.data.is_beam() and can_control(local_peer, tower)
+	if not is_own_board():
+		return
 	var focus: Control = get_viewport().gui_get_focus_owner()
 	var typing: bool = focus is LineEdit
-	var want: bool = own_beam and (charge_button_held or (Input.is_key_pressed(KEY_C) and not typing))
+	var key_c: bool = Input.is_key_pressed(KEY_C) and not typing and session.is_playing()
+	var tower: Tower = selected_tower if is_instance_valid(selected_tower) else null
+	var own_beam: bool = tower != null and tower.data.is_beam() and can_control(local_peer, tower)
+	if not own_beam and key_c:
+
+		tower = _own_beam_tower()
+		own_beam = tower != null
+	var want: bool = own_beam and ((charge_button_held and tower == selected_tower) or key_c)
 	if _charge_tower != tower and _charge_sent:
 		_send_charge(_charge_tower, false)
 		_charge_sent = false

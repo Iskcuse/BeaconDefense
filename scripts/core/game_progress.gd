@@ -242,6 +242,13 @@ func is_location_unlocked(location: int) -> bool:
 	return not levels.is_empty() and is_unlocked(levels[0])
 
 
+## Сколько жемчуга всего даёт уровень за указанное число звёзд.
+static func pearls_for_stars(level: LevelData, star_count: int) -> int:
+	if level.pearl_reward > 0:
+		return roundi(level.pearl_reward * clampi(star_count, 0, 3) / 3.0)
+	return clampi(star_count, 0, 3) * pearls_per_star(level)
+
+
 static func pearls_per_star(level: LevelData) -> int:
 	return PEARLS_PER_STAR[clampi(level.difficulty, 0, PEARLS_PER_STAR.size() - 1)]
 
@@ -257,7 +264,7 @@ func record_result(level: LevelData, won: bool, lives: int, max_lives: int) -> i
 		if tower != null and grant_tower(tower):
 			last_reward = tower
 	if earned > stars(level):
-		last_pearls = (earned - stars(level)) * pearls_per_star(level)
+		last_pearls = pearls_for_stars(level, earned) - pearls_for_stars(level, stars(level))
 		pearls += last_pearls
 		_stars[level.id] = earned
 		save_to_disk()

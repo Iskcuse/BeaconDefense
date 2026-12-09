@@ -14,4 +14,5 @@ layout = ExtResource("1")
 paths = [PackedVector2Array(-24, 160, 304, 160, 304, 64, 160, 64, 160, 288, 480, 288, 480, 112, 560, 112)]
 wave_set = ExtResource("3")
 starting_money = 800
+pearl_reward = 100
 theme = &"frost"

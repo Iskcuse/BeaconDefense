@@ -53,6 +53,8 @@ const BEAM_FIRE_TIME: float = 10.0
 const BEAM_RELOAD_TIME: float = 15.0
 ## Зажатая кнопка «Зарядка» ускоряет зарядку во столько раз.
 const BEAM_CHARGE_BOOST: float = 2.0
+## Зажатая «Зарядка» во время стрельбы подзаряжает со скоростью 15% от обычной перезарядки.
+const BEAM_FIRING_CHARGE: float = 0.15
 const BEAM_TICK: float = 0.1
 ## Сколько держится подсветка невидимок лампой после того, как луч ушёл.
 const BEAM_REVEAL_LINGER: float = 0.4
@@ -583,6 +585,8 @@ func _tick_beam(delta: float) -> void :
 	_face(target.global_position)
 	_update_visuals()
 	charge = maxf(charge - delta / beam_fire_time(), 0.0)
+	if charging_held and charge > 0.0:
+		charge = minf(charge + delta * BEAM_FIRING_CHARGE / beam_reload_time(), 1.0)
 	_beam_tick_left -= delta
 	while _beam_tick_left <= 0.0:
 		_beam_tick_left += BEAM_TICK

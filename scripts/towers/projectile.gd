@@ -49,6 +49,8 @@ var _ground_pos: Vector2
 
 
 var _target: Enemy
+## Последняя точка цели на земле — чтобы взорваться там, даже если цель погибла в полёте.
+var _last_ground: Vector2 = Vector2.INF
 var _speed: float = 0.0
 var _dir: Vector2 = Vector2.RIGHT
 
@@ -110,8 +112,10 @@ func _update_homing(delta: float) -> void :
 	var target_alive: bool = is_instance_valid(_target) and _target.is_alive()
 	if target_alive:
 		_to = _target.body_center()
+		_last_ground = _target.global_position
 	var step: float = _speed * delta
 	if position.distance_to(_to) <= maxf(step, HIT_DISTANCE):
+		var ground: Vector2 = _last_ground if _last_ground.is_finite() else _to
 		if target_alive:
 			if _hit.splash_radius > 0.0:
 				_explode(_target.global_position, _to)
@@ -119,8 +123,11 @@ func _update_homing(delta: float) -> void :
 				_apply(_target)
 				Fx.hit(_effects, _to, _hit.color)
 				Sfx.play_from(self, _hit.hit_sound)
-			if _hit.rear_radius > 0.0:
-				_firework(_target)
+		elif _hit.splash_radius > 0.0:
+
+			_explode(ground, _to)
+		if _hit.rear_radius > 0.0:
+			_firework(_target if target_alive else null, ground)
 		queue_free()
 		return
 	_dir = position.direction_to(_to)
@@ -137,8 +144,11 @@ func _explode(ground_point: Vector2, visual_point: Vector2) -> void :
 
 
 ## Салютница: искры разлетаются ПОЗАДИ цели (по направлению полёта) и бьют и землю, и воздух.
-func _firework(target: Enemy) -> void :
-	var center: Vector2 = target.global_position + _dir.normalized() * _hit.rear_radius
+func _firework(target: Enemy, ground: Vector2) -> void :
+	if target == null:
+		Fx.hit(_effects, _to, _hit.color)
+		Sfx.play_from(self, _hit.hit_sound)
+	var center: Vector2 = ground + _dir.normalized() * _hit.rear_radius
 	if _hit.damage > 0.0:
 		for enemy in _registry.get_in_radius(center, _hit.rear_radius, true, true):
 			if enemy != target and enemy.is_alive():
