@@ -111,6 +111,10 @@ func show_tower(tower: Tower, can_afford_upgrade: bool, sell_ratio: float) -> vo
 			if s.splash_radius > 0.0:
 				var splash_title: String = "Пламя" if s.burn_dps > 0.0 else "Взрыв"
 				_add_row(ICON_SPLASH, splash_title, str(roundi(s.splash_radius)), str(roundi(next.splash_radius)) if next else "")
+			if s.rear_splash_radius > 0.0:
+				_add_row(ICON_SPLASH, "Салют", str(roundi(s.rear_splash_radius)), str(roundi(next.rear_splash_radius)) if next else "")
+			if s.fire_puddle_dps > 0.0 or (next != null and next.fire_puddle_dps > 0.0):
+				_add_row(ICON_DPS, "Огонь", "%s/с" % _fmt(s.fire_puddle_dps), ("%s/с" % _fmt(next.fire_puddle_dps)) if next else "")
 			if s.slow_factor > 0.0:
 				_add_row(ICON_SLOW, "Липкость", _pct(s.slow_factor), _pct(next.slow_factor) if next else "")
 			if s.slow_radius > 0.0 or (next != null and next.slow_radius > 0.0):
@@ -227,13 +231,16 @@ func _add_targets_row(data: TowerData, level: int = 0) -> void :
 	var row: = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	var air: bool = data.hits_air_at(level)
-	if data.hits_ground:
+	var ground: bool = data.hits_ground_at(level)
+	if ground:
 		row.add_child(_icon(ICON_GROUND))
 	if air:
 		row.add_child(_icon(ICON_AIR))
-	var text: String = "Земля и воздух" if data.hits_ground and air else ("Только воздух" if air else "Только земля")
+	var text: String = "Земля и воздух" if ground and air else ("Только воздух" if air else "Только земля")
 	if not air and data.air_from_level > level:
 		text += " (воздух с ур. %d)" % (data.air_from_level + 1)
+	if not ground and data.ground_from_level > level:
+		text += " (земля с ур. %d)" % (data.ground_from_level + 1)
 	var label: = _label(text, Palette.SLATE_5)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(label)

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WaveSet" format=3]
 [ext_resource type="Resource" path="res://data/enemies/fog_golem.tres" id="50"]
+[ext_resource type="Resource" path="res://data/enemies/fog_owl.tres" id="60"]
 
 [ext_resource type="Script" uid="uid://8ip2bc42xejd" path="res://scripts/data/wave_set.gd" id="1"]
 [ext_resource type="Script" uid="uid://cyh8yy55mhjjm" path="res://scripts/data/spawn_group.gd" id="13"]
@@ -19,6 +20,41 @@
 [ext_resource type="Resource" path="res://data/enemies/fog_ember.tres" id="15"]
 [ext_resource type="Resource" path="res://data/enemies/fog_armadillo.tres" id="16"]
 [ext_resource type="Resource" path="res://data/enemies/fog_stonethrower.tres" id="17"]
+
+[sub_resource type="Resource" id="SpawnOwl_0"]
+script = ExtResource("13")
+enemy = ExtResource("60")
+count = 2
+interval = 1.8
+start_delay = 5.0
+
+[sub_resource type="Resource" id="SpawnOwl_1"]
+script = ExtResource("13")
+enemy = ExtResource("60")
+count = 3
+interval = 1.6
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnOwl_2"]
+script = ExtResource("13")
+enemy = ExtResource("60")
+count = 4
+interval = 1.5
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnOwl_3"]
+script = ExtResource("13")
+enemy = ExtResource("60")
+count = 5
+interval = 1.4
+start_delay = 6.0
+
+[sub_resource type="Resource" id="SpawnOwl_4"]
+script = ExtResource("13")
+enemy = ExtResource("60")
+count = 6
+interval = 1.3
+start_delay = 7.0
 
 [sub_resource type="Resource" id="SpawnGolem_0"]
 script = ExtResource("13")
@@ -205,7 +241,7 @@ start_delay = 6.0
 [sub_resource type="Resource" id="WaveData_5"]
 script = ExtResource("18")
 weather = 2
-groups = [SubResource("SpawnGroup_13"), SubResource("SpawnGroup_14"), SubResource("SpawnGroup_15")]
+groups = [SubResource("SpawnGroup_13"), SubResource("SpawnGroup_14"), SubResource("SpawnGroup_15"), SubResource("SpawnOwl_0")]
 clear_bonus = 175
 hp_multiplier = 1.1
 
@@ -331,7 +367,7 @@ start_delay = 8.0
 [sub_resource type="Resource" id="WaveData_9"]
 script = ExtResource("18")
 weather = 0
-groups = [SubResource("SpawnGroup_26"), SubResource("SpawnGroup_27"), SubResource("SpawnGroup_28"), SubResource("SpawnGroup_29")]
+groups = [SubResource("SpawnGroup_26"), SubResource("SpawnGroup_27"), SubResource("SpawnGroup_28"), SubResource("SpawnGroup_29"), SubResource("SpawnOwl_1")]
 clear_bonus = 235
 hp_multiplier = 1.4
 
@@ -422,7 +458,7 @@ start_delay = 5.0
 [sub_resource type="Resource" id="WaveData_12"]
 script = ExtResource("18")
 weather = 1
-groups = [SubResource("SpawnGroup_37"), SubResource("SpawnGroup_38"), SubResource("SpawnGroup_39")]
+groups = [SubResource("SpawnGroup_37"), SubResource("SpawnGroup_38"), SubResource("SpawnGroup_39"), SubResource("SpawnOwl_2")]
 clear_bonus = 280
 hp_multiplier = 1.74
 
@@ -520,7 +556,7 @@ start_delay = 6.0
 [sub_resource type="Resource" id="WaveData_15"]
 script = ExtResource("18")
 weather = 0
-groups = [SubResource("SpawnGroup_48"), SubResource("SpawnGroup_49"), SubResource("SpawnGroup_50")]
+groups = [SubResource("SpawnGroup_48"), SubResource("SpawnGroup_49"), SubResource("SpawnGroup_50"), SubResource("SpawnOwl_3")]
 clear_bonus = 325
 hp_multiplier = 2.38
 
@@ -632,7 +668,7 @@ start_delay = 8.0
 [sub_resource type="Resource" id="WaveData_18"]
 script = ExtResource("18")
 weather = 0
-groups = [SubResource("SpawnGroup_59"), SubResource("SpawnGroup_60"), SubResource("SpawnGroup_61"), SubResource("SpawnGroup_62"), SubResource("SpawnGroup_63")]
+groups = [SubResource("SpawnGroup_59"), SubResource("SpawnGroup_60"), SubResource("SpawnGroup_61"), SubResource("SpawnGroup_62"), SubResource("SpawnGroup_63"), SubResource("SpawnOwl_4")]
 clear_bonus = 370
 hp_multiplier = 3.0
 

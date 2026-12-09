@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" uid="uid://bhglph1b2k8wy" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/fog_owl.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog_owl"
+display_name = "Сова"
+description = "Летает. 2,5 с невидима (видна только в свете маяка, фонарей, Прожектора и лампы Лучемёта), потом 2 с видна."
+max_hp = 100.0
+speed = 15.0
+armor = 0.1
+reward = 10
+base_damage = 4
+flying = true
+radius = 7.0
+texture = ExtResource("2")
+anim_fps = 6.0
+color = Color(0.4549, 0.3176, 0.6588, 1)
+ability = &"blink"

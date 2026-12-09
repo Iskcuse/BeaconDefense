@@ -61,6 +61,13 @@ const ROLL_SPEED_MULT: float = 2.0
 ## Каменщик: бросок раз в STONE_PERIOD секунд (первый — через STONE_FIRST).
 const STONE_PERIOD: float = 10.0
 const STONE_FIRST: float = 5.0
+## Сова: невидима BLINK_HIDE секунд, потом видна BLINK_SHOW.
+const BLINK_HIDE: float = 2.5
+const BLINK_SHOW: float = 2.0
+
+var _net_cloaked: bool = false
+var _is_net_puppet: bool = false
+var _was_cloaked: bool = false
 const GROW_PER_SECOND: float = 0.04
 const GROW_MAX: float = 2.0
 const REBIRTH_HP: float = 0.5
@@ -375,7 +382,7 @@ func _apply_lift() -> void :
 
 func net_flags() -> int:
 	return (1 if is_slowed() else 0) | (2 if is_burning() else 0) | (4 if revealed else 0) | (8 if cracked else 0)\
-	| (16 if is_grounded() else 0) | (32 if is_stunned() else 0) | (64 if shielded else 0) | (128 if reborn else 0) | (256 if _slow_tint != ICE_TINT and is_slowed() else 0)
+	| (16 if is_grounded() else 0) | (32 if is_stunned() else 0) | (64 if shielded else 0) | (128 if reborn else 0) | (256 if _slow_tint != ICE_TINT and is_slowed() else 0) | (512 if is_cloaked() else 0)
 
 
 
@@ -393,6 +400,11 @@ func net_apply(target_progress: float, new_hp: float, new_max_hp: float, new_spe
 		crack()
 	_net_stunned = flags & 32 != 0
 	_net_green = flags & 256 != 0
+	_is_net_puppet = true
+	var cloak_now: bool = flags & 512 != 0
+	if cloak_now != _net_cloaked:
+		_net_cloaked = cloak_now
+		_apply_visual_state()
 	shielded = flags & 64 != 0
 	var was_reborn: bool = reborn
 	reborn = flags & 128 != 0
@@ -427,6 +439,14 @@ func current_speed() -> float:
 	return base * speed_multiplier * (DASH_MULTIPLIER if is_dashing() else 1.0) * (ROLL_SPEED_MULT if is_rolling() else 1.0)
 
 
+func is_cloaked() -> bool:
+	if data.ability != &"blink":
+		return false
+	if _is_net_puppet:
+		return _net_cloaked
+	return fmod(_ability_time, BLINK_HIDE + BLINK_SHOW) < BLINK_HIDE
+
+
 func is_rolling() -> bool:
 	return data.ability == &"roll" and hp > max_hp * ROLL_HP_RATIO
 
@@ -452,6 +472,11 @@ func _update_ability(delta: float) -> void :
 		&"rime":
 			if floori(_ability_time / RIME_PERIOD) > floori(before / RIME_PERIOD):
 				ability_triggered.emit(self, &"rime")
+		&"blink":
+			var cloaked: bool = is_cloaked()
+			if cloaked != _was_cloaked:
+				_was_cloaked = cloaked
+				_apply_visual_state()
 		&"stone":
 			var shift: float = STONE_PERIOD - STONE_FIRST
 			if floori((_ability_time + shift) / STONE_PERIOD) > floori((before + shift) / STONE_PERIOD):
@@ -479,7 +504,7 @@ func is_flying() -> bool:
 
 
 func is_targetable_by(hits_ground: bool, hits_air: bool) -> bool:
-	if data.hidden and not revealed:
+	if (data.hidden or is_cloaked()) and not revealed:
 		return false
 	return _alive and (hits_air if is_flying() else hits_ground)
 
@@ -504,7 +529,7 @@ func _apply_visual_state() -> void :
 
 		_sprite.self_modulate = Color.WHITE.lerp(Palette.GOLD, 0.6) if is_burning() else Color.WHITE
 
-		if data.hidden and not revealed:
+		if (data.hidden or is_cloaked()) and not revealed:
 			_sprite.self_modulate.a = 0.35
 	queue_redraw()
 

@@ -77,6 +77,7 @@ const TOWERS: Array[TowerData] = [
 	preload("res://data/towers/whirlpool.tres"), 
 	preload("res://data/towers/lipun.tres"), 
 	preload("res://data/towers/beamer.tres"), 
+	preload("res://data/towers/salut.tres"), 
 ]
 const LOADOUT_SIZE: int = 5
 

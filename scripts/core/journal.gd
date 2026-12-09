@@ -64,7 +64,7 @@ const ENEMY_NAMES_GEN: Dictionary = {
 	&"fog_walker": "Туманника", &"fog_runner": "Бегуна", &"fog_brute": "Глыбы", &"fog_manta": "Ската", 
 	&"fog_wisp": "Призрака", &"fog_shellback": "Ракушника", &"fog_colossus": "Колосса", 
 	&"fog_bubbler": "Пузырника", &"fog_hopper": "Прыгуна", &"fog_rime": "Инеевика", &"fog_snowball": "Снежного кома", 
-	&"fog_phoenix": "Феникса", &"fog_ember": "Тлеющего", &"fog_armadillo": "Броненосца", &"fog_stonethrower": "Каменщика", &"fog_golem": "Каменного голема", &"fog_golem_mini": "Мини-голема", 
+	&"fog_phoenix": "Феникса", &"fog_ember": "Тлеющего", &"fog_armadillo": "Броненосца", &"fog_stonethrower": "Каменщика", &"fog_golem": "Каменного голема", &"fog_golem_mini": "Мини-голема", &"fog_owl": "Совы", 
 }
 const TOWER_NAMES_GEN: Dictionary = {
 	&"harpooner": "Гарпунщиков", &"mortar": "Мортир", &"frost_bell": "Ледяного колокола", &"rocket": "Ракетниц", 

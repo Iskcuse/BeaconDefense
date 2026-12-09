@@ -25,12 +25,13 @@ const ENEMIES: Array[EnemyData] = [
 	preload("res://data/enemies/fog_armadillo.tres"), 
 	preload("res://data/enemies/fog_stonethrower.tres"), 
 	preload("res://data/enemies/fog_golem.tres"), 
+	preload("res://data/enemies/fog_owl.tres"), 
 ]
 const TABS: Array[String] = ["Испытания", "Бестиарий", "Знаки"]
 
 const ABILITY_NAMES: Dictionary = {
 	&"bubble": "пузыри", &"leap": "прыжки", &"rime": "морозит башни", &"grow": "растёт", 
-	&"rebirth": "возрождается", &"ember": "огонь лечит", &"roll": "катится клубком", &"stone": "бросает камни", 
+	&"rebirth": "возрождается", &"ember": "огонь лечит", &"roll": "катится клубком", &"stone": "бросает камни", &"blink": "исчезает", 
 }
 
 var _progress: GameProgress

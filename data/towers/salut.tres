@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="TowerData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/towers/salut_full.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/towers/icon_salut.png" id="3"]
+[ext_resource type="Script" uid="uid://hyvuycgg3j34" path="res://scripts/data/tower_level.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx/rocket_salut.png" id="5"]
+[ext_resource type="Script" uid="uid://dyhqx7e118gb3" path="res://scripts/data/tower_data.gd" id="6"]
+
+[sub_resource type="Resource" id="TowerLevel_0"]
+script = ExtResource("4")
+cost = 400
+damage = 30.0
+cooldown = 3.0
+attack_range = 50.0
+projectile_speed = 150.0
+rear_splash_radius = 15.0
+rear_splash_mult = 0.5
+
+[sub_resource type="Resource" id="TowerLevel_1"]
+script = ExtResource("4")
+cost = 500
+damage = 60.0
+cooldown = 3.0
+attack_range = 60.0
+projectile_speed = 160.0
+rear_splash_radius = 20.0
+rear_splash_mult = 0.5
+fire_puddle_dps = 5.0
+fire_puddle_time = 3.0
+
+[sub_resource type="Resource" id="TowerLevel_2"]
+script = ExtResource("4")
+cost = 600
+damage = 90.0
+cooldown = 3.0
+attack_range = 70.0
+projectile_speed = 170.0
+rear_splash_radius = 25.0
+rear_splash_mult = 0.5
+fire_puddle_dps = 5.0
+fire_puddle_time = 3.0
+
+[sub_resource type="Resource" id="TowerLevel_3"]
+script = ExtResource("4")
+cost = 700
+damage = 140.0
+cooldown = 4.0
+attack_range = 80.0
+projectile_speed = 180.0
+rear_splash_radius = 25.0
+rear_splash_mult = 0.5
+fire_puddle_dps = 5.0
+fire_puddle_time = 3.0
+stun = 1.0
+
+[resource]
+script = ExtResource("6")
+id = &"salut"
+display_name = "Салютница"
+description = "Запускает ракету-фейерверк. Позади цели взрывается салют: искры бьют и землю, и воздух (50% урона). Со 2-го уровня оставляет огненную лужу (5 урона/с по наземным), с 3-го целится и в наземных, на 4-м оглушает на 1 с. Не больше 2 у игрока."
+icon = ExtResource("3")
+unlock_cost = 100
+damage_type = 1
+hits_ground = false
+hits_air = true
+ground_from_level = 2
+max_count = 2
+footprint_radius = 8.0
+levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]
+base_texture = ExtResource("1")
+head_offset = Vector2(0, -22)
+flip_facing = true
+muzzle_offset = Vector2(12, -24)
+projectile_texture = ExtResource("5")
+fire_sound = &"rocket_fire"
+hit_sound = &"rocket_hit"
+impact_shake = 0.1
+color = Color(0.9098, 0.4549, 0.2314, 1)

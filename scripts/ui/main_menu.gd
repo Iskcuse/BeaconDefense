@@ -912,6 +912,8 @@ func _show_tower_info(tower: TowerData) -> void :
 		"воздух" if tower.hits_air else ("земля" if tower.hits_ground else "—"))
 	if not tower.hits_air and tower.air_from_level >= 0:
 		targets += " (воздух с ур. %d)" % (tower.air_from_level + 1)
+	if not tower.hits_ground and tower.ground_from_level >= 0:
+		targets += " (земля с ур. %d)" % (tower.ground_from_level + 1)
 	titles.add_child(_label("%s · цели: %s" % [TowerData.CATEGORY_NAMES[tower.category()], targets], Palette.SLATE_5, 10, false))
 	var stats: = GridContainer.new()
 	stats.columns = 2

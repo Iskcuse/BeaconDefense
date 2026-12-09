@@ -113,7 +113,7 @@ func tick(delta: float) -> void :
 	var i: int = active.size() - 1
 	while i >= 0:
 		var enemy: Enemy = active[i]
-		if enemy.data.hidden and not puppet:
+		if (enemy.data.hidden or enemy.data.ability == &"blink") and not puppet:
 			_update_reveal(enemy, delta)
 		if enemy.advance(delta) and not puppet:
 			active.remove_at(i)

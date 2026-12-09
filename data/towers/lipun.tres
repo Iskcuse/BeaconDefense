@@ -55,6 +55,7 @@ display_name = "Липун"
 description = "Плюётся липкой слизью: каждое попадание замедляет цель. С 3-го уровня бьёт и летающих, а слизь растекается и замедляет врагов рядом (урон по соседям не идёт)."
 icon = ExtResource("3")
 unlock_cost = 80
+max_count = 6
 air_from_level = 2
 footprint_radius = 8.0
 levels = [SubResource("TowerLevel_0"), SubResource("TowerLevel_1"), SubResource("TowerLevel_2"), SubResource("TowerLevel_3")]

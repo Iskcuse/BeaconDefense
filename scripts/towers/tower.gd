@@ -162,6 +162,10 @@ func can_hit_air() -> bool:
 	return data.hits_air_at(level)
 
 
+func can_hit_ground() -> bool:
+	return data.hits_ground_at(level)
+
+
 
 func attack_range() -> float:
 	return stats().attack_range * (1.0 + range_bonus) * weather_factor()
@@ -272,7 +276,7 @@ func tick(delta: float) -> void :
 	while _cooldown_left <= 0.0 and shots < MAX_SHOTS_PER_TICK:
 		var s: TowerLevel = stats()
 		var target: Enemy = Targeting.pick(_registry.active, global_position, attack_range(), targeting_mode, 
-			data.hits_ground, can_hit_air())
+			can_hit_ground(), can_hit_air())
 		if target == null:
 
 			_cooldown_left = 0.0
@@ -361,12 +365,18 @@ func _fire(target: Enemy, s: TowerLevel) -> void :
 	hit.damage = 0.0 if puppet else s.damage
 	hit.damage_type = data.damage_type
 	hit.splash_radius = s.splash_radius
-	hit.hits_ground = data.hits_ground
+	hit.hits_ground = can_hit_ground()
 	hit.hits_air = can_hit_air()
 	hit.slow_factor = 0.0 if puppet else s.slow_factor
 	hit.slow_duration = s.slow_duration
 	hit.slow_radius = s.slow_radius
 	hit.slow_tint = data.slow_tint
+	hit.rear_radius = s.rear_splash_radius
+	hit.rear_mult = s.rear_splash_mult
+	hit.puddle_dps = 0.0 if puppet else s.fire_puddle_dps
+	hit.puddle_visual = s.fire_puddle_dps > 0.0
+	hit.puddle_time = s.fire_puddle_time
+	hit.stun = 0.0 if puppet else s.stun
 	hit.color = data.color
 	hit.hit_sound = data.hit_sound
 	hit.impact_shake = data.impact_shake
@@ -429,7 +439,7 @@ func _hit_bolts(first: Enemy, s: TowerLevel) -> void :
 	var count: int = s.bolts + (STORM_EXTRA_BOLTS if _registry.storm else 0)
 	var power: float = STORM_BOLT_MULT if _registry.storm else 1.0
 	var targets: Array[Enemy] = [first]
-	var others: Array[Enemy] = _registry.get_in_radius(global_position, attack_range(), data.hits_ground, can_hit_air())
+	var others: Array[Enemy] = _registry.get_in_radius(global_position, attack_range(), can_hit_ground(), can_hit_air())
 	others.erase(first)
 	others.sort_custom( func(a: Enemy, b: Enemy) -> bool: return a.hp > b.hp)
 	targets.append_array(others.slice(0, count))
@@ -445,7 +455,7 @@ func _hit_bolts(first: Enemy, s: TowerLevel) -> void :
 func _nearest_unstruck(point: Vector2, radius: float, struck: Array[Enemy]) -> Enemy:
 	var best: Enemy = null
 	var best_dist: float = INF
-	for enemy in _registry.get_in_radius(point, radius, data.hits_ground, can_hit_air()):
+	for enemy in _registry.get_in_radius(point, radius, can_hit_ground(), can_hit_air()):
 		if struck.has(enemy):
 			continue
 		var dist: float = point.distance_squared_to(enemy.global_position)
@@ -459,7 +469,7 @@ func _nearest_unstruck(point: Vector2, radius: float, struck: Array[Enemy]) -> E
 func _pulse(s: TowerLevel) -> void :
 	Sfx.play_from(self, data.fire_sound)
 	_effects.add_child(FadeEffect.ring(global_position, attack_range(), Palette.FOAM, 0.35))
-	for enemy in _registry.get_in_radius(global_position, attack_range(), data.hits_ground, can_hit_air()):
+	for enemy in _registry.get_in_radius(global_position, attack_range(), can_hit_ground(), can_hit_air()):
 		_damage_one(enemy, s)
 		Fx.frost(_effects, enemy.body_center())
 	_recoil_left = RECOIL_TIME
@@ -506,7 +516,7 @@ func _whirl(s: TowerLevel) -> void :
 	_recoil_left = RECOIL_TIME
 	_update_visuals()
 	var groups: Dictionary = {}
-	for enemy in _registry.get_in_radius(global_position, attack_range(), data.hits_ground, can_hit_air()):
+	for enemy in _registry.get_in_radius(global_position, attack_range(), can_hit_ground(), can_hit_air()):
 		if not groups.has(enemy.path_index):
 			groups[enemy.path_index] = []
 		groups[enemy.path_index].append(enemy)
@@ -557,7 +567,7 @@ func _tick_beam(delta: float) -> void :
 		return
 	var s: TowerLevel = stats()
 	var target: Enemy = Targeting.pick(_registry.active, global_position, attack_range(), targeting_mode, 
-		data.hits_ground, can_hit_air())
+		can_hit_ground(), can_hit_air())
 	if target == null:
 		charge = minf(charge + delta * beam_charge_rate(), 1.0)
 		_beam_target = null
@@ -598,7 +608,7 @@ func _beam_hit(target: Enemy, s: TowerLevel, seconds: float) -> void :
 	var dps_level: TowerLevel = s
 	var victims: Array[Enemy] = [target]
 	if lamp > 0.0:
-		victims = _registry.get_in_radius(center, lamp, data.hits_ground, can_hit_air())
+		victims = _registry.get_in_radius(center, lamp, can_hit_ground(), can_hit_air())
 		if not victims.has(target):
 			victims.append(target)
 	for enemy in victims:
@@ -633,7 +643,7 @@ func haste_from_neighbours() -> float:
 
 
 func _damage_area(point: Vector2, radius: float, s: TowerLevel) -> void :
-	for enemy in _registry.get_in_radius(point, radius, data.hits_ground, can_hit_air()):
+	for enemy in _registry.get_in_radius(point, radius, can_hit_ground(), can_hit_air()):
 		_damage_one(enemy, s)
 
 
@@ -701,7 +711,7 @@ func _tick_gulls(delta: float) -> void :
 		if _gull_cooldowns[i] > 0.0:
 			continue
 		var target: Enemy = Targeting.pick(_registry.active, _gull_position(i), GULL_REACH, targeting_mode, 
-			data.hits_ground, can_hit_air())
+			can_hit_ground(), can_hit_air())
 		if target == null:
 
 			_gull_cooldowns[i] = 0.0

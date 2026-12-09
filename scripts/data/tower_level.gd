@@ -52,6 +52,12 @@ extends Resource
 @export var beam_fire_time: float = 0.0
 @export var beam_reload_time: float = 0.0
 
+## Салютница: искры позади цели (радиус, доля урона ракеты), огненная лужа (урон/с, длительность).
+@export var rear_splash_radius: float = 0.0
+@export var rear_splash_mult: float = 0.5
+@export var fire_puddle_dps: float = 0.0
+@export var fire_puddle_time: float = 3.0
+
 
 
 func dps() -> float:

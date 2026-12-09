@@ -50,6 +50,8 @@ const CHAIN_FALLOFF: float = 0.75
 
 ## Если >= 0: башня начинает бить воздух с этого уровня (0 — первый уровень).
 @export var air_from_level: int = -1
+## Если >= 0: башня начинает бить землю с этого уровня (при hits_ground = false).
+@export var ground_from_level: int = -1
 
 @export var max_count: int = 0
 @export var default_targeting: Targeting.Mode = Targeting.Mode.FIRST
@@ -99,7 +101,7 @@ func category() -> Category:
 		return Category.ECONOMY
 	if attack_kind == AttackKind.AURA:
 		return Category.SUPPORT
-	if hits_air and not hits_ground:
+	if hits_air and not hits_ground and ground_from_level < 0:
 		return Category.AIR
 	return Category.GROUND
 
@@ -113,6 +115,10 @@ func head_frame_size() -> Vector2:
 
 func hits_air_at(level: int) -> bool:
 	return hits_air or (air_from_level >= 0 and level >= air_from_level)
+
+
+func hits_ground_at(level: int) -> bool:
+	return hits_ground or (ground_from_level >= 0 and level >= ground_from_level)
 
 
 func can_ever_hit_air() -> bool:

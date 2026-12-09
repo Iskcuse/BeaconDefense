@@ -16,6 +16,13 @@ class HitSpec:
 	var slow_duration: float = 0.0
 	var slow_radius: float = 0.0
 	var slow_tint: Color = Color(0, 0, 0, 0)
+
+	var rear_radius: float = 0.0
+	var rear_mult: float = 0.5
+	var puddle_dps: float = 0.0
+	var puddle_visual: bool = false
+	var puddle_time: float = 3.0
+	var stun: float = 0.0
 	var color: Color = Color.WHITE
 	var hit_sound: StringName
 	var impact_shake: float = 0.0
@@ -112,6 +119,8 @@ func _update_homing(delta: float) -> void :
 				_apply(_target)
 				Fx.hit(_effects, _to, _hit.color)
 				Sfx.play_from(self, _hit.hit_sound)
+			if _hit.rear_radius > 0.0:
+				_firework(_target)
 		queue_free()
 		return
 	_dir = position.direction_to(_to)
@@ -127,8 +136,22 @@ func _explode(ground_point: Vector2, visual_point: Vector2) -> void :
 	ShakeCamera.add_from(self, _hit.impact_shake)
 
 
+## Салютница: искры разлетаются ПОЗАДИ цели (по направлению полёта) и бьют и землю, и воздух.
+func _firework(target: Enemy) -> void :
+	var center: Vector2 = target.global_position + _dir.normalized() * _hit.rear_radius
+	if _hit.damage > 0.0:
+		for enemy in _registry.get_in_radius(center, _hit.rear_radius, true, true):
+			if enemy != target and enemy.is_alive():
+				enemy.take_damage(_hit.damage * _hit.rear_mult * (_hit.boss_mult if enemy.data.is_boss else 1.0), _hit.damage_type)
+	FireworkBurst.spawn(_effects, center + Vector2(0, -6), _hit.rear_radius)
+	if _hit.puddle_visual:
+		FirePuddle.spawn(_effects, _registry, center, _hit.rear_radius, _hit.puddle_dps, _hit.puddle_time)
+
+
 func _apply(enemy: Enemy) -> void :
 	enemy.take_damage(_hit.damage * (_hit.boss_mult if enemy.data.is_boss else 1.0), _hit.damage_type)
+	if _hit.stun > 0.0 and enemy.is_alive():
+		enemy.apply_stun(_hit.stun * (TowerData.BOSS_CONTROL if enemy.data.is_boss else 1.0))
 	if _hit.slow_factor > 0.0:
 		enemy.apply_slow(_hit.slow_factor, _hit.slow_duration, _hit.slow_tint)
 		if _hit.slow_radius > 0.0:
