@@ -134,6 +134,9 @@ var _windowed_mode: DisplayServer.WindowMode = DisplayServer.WINDOW_MODE_WINDOWE
 
 var last_pearls: int = 0
 
+## true — last_pearls начислены за повторную победу (а не за новые звёзды).
+var last_pearls_repeat: bool = false
+
 var last_reward: TowerData
 var pearls: int = 0
 
@@ -263,13 +266,30 @@ func record_result(level: LevelData, won: bool, lives: int, max_lives: int) -> i
 		var tower: TowerData = find_tower(level.reward_tower)
 		if tower != null and grant_tower(tower):
 			last_reward = tower
+	last_pearls_repeat = false
 	if earned > stars(level):
 		last_pearls = pearls_for_stars(level, earned) - pearls_for_stars(level, stars(level))
 		pearls += last_pearls
 		_stars[level.id] = earned
 		save_to_disk()
 		progress_changed.emit()
+	elif won and earned > 0:
+
+		last_pearls = repeat_pearls(level, earned)
+		last_pearls_repeat = last_pearls > 0
+		pearls += last_pearls
+		save_to_disk()
+		progress_changed.emit()
 	return earned
+
+
+## Повторная победа: 25% от награды за звёзды этой победы, округлено до числа, кратного 5 (минимум 5).
+const REPEAT_SHARE: float = 0.25
+
+
+static func repeat_pearls(level: LevelData, star_count: int) -> int:
+	var raw: float = pearls_for_stars(level, star_count) * REPEAT_SHARE
+	return maxi(5, roundi(raw / 5.0) * 5)
 
 
 

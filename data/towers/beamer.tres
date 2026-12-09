@@ -37,7 +37,7 @@ beam_reload_time = 15.0
 
 [sub_resource type="Resource" id="TowerLevel_3"]
 script = ExtResource("4")
-cost = 1250
+cost = 1500
 damage = 75.0
 cooldown = 1.0
 attack_range = 140.0

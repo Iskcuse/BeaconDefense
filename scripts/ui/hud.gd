@@ -670,7 +670,7 @@ func _on_state_changed(state: GameSession.State) -> void :
 	_game_over_summary.text = "Волна %d из %d · Жизни: %d" % [
 		_level.waves.current_index + 1, _level.waves.total_waves(), _level.session.lives]
 	if won and _progress != null and _progress.last_pearls > 0:
-		_game_over_summary.text += "\nНовые звёзды: +%d жемчуга" % _progress.last_pearls
+		_game_over_summary.text += ("\nПовторная победа: +%d жемчуга" if _progress.last_pearls_repeat else "\nНовые звёзды: +%d жемчуга") % _progress.last_pearls
 	if won and _progress != null and _progress.last_trial_pearls > 0:
 		var names: Array[String] = []
 		var trials: Array = Journal.trials_of(_level.level_data.id)
